@@ -564,7 +564,8 @@
       "https://github.com/soxoj/socid-extractor",
       "https://github.com/neo4j/neo4j",
       "https://github.com/kaifcodec/user-scanner",
-      "https://github.com/sharsil/mailcat"
+      "https://github.com/sharsil/mailcat",
+      "https://github.com/gary23w/f-ck_data_brokers"
     ],
     "used_in_recipes": []
   },
@@ -591,7 +592,8 @@
       "https://github.com/Lissy93/awesome-privacy",
       "https://github.com/Raphire/Win11Debloat",
       "https://github.com/sherlock-project/sherlock",
-      "https://github.com/privacyguides/privacyguides.org"
+      "https://github.com/privacyguides/privacyguides.org",
+      "https://github.com/gary23w/f-ck_data_brokers"
     ],
     "used_in_recipes": []
   },
@@ -1172,6 +1174,32 @@
       "https://github.com/google/osv-scanner",
       "https://github.com/gitleaks/gitleaks",
       "https://github.com/vercel-labs/skills"
+    ],
+    "used_in_recipes": []
+  },
+  {
+    "slug": "data-brokers-removal",
+    "name": "f*ck_data_brokers",
+    "one_liner": "Trimite automat cereri de ștergere a datelor tale către sute de companii care le vând.",
+    "categories": [
+      "Securitate personală"
+    ],
+    "inputs": [
+      "date introduse de tine în meniu: nume complet, email (opțional al doilea email), oraș, regiune, țară și legea aplicabilă, salvate în state.json",
+      "lista brokerilor: registrul CPPA California (CSV, descărcat la cerere) și fișierul brokers.json din repo",
+      "textul răspunsurilor brokerilor, lipit de tine în comanda „reply” sau citit prin IMAP din căsuța ta"
+    ],
+    "outputs": [
+      "scrisori de ștergere ca fișiere .eml în folderul outbox și ca pagină send.html cu butoane „deschide în email”",
+      "pagină forms.html cu linkul formularului fiecărui broker și textul de copiat",
+      "emailuri trimise prin SMTP din căsuța ta (dacă folosești „send” sau „auto --send”)",
+      "stare în format JSON (state.json) și un raport de status în terminal"
+    ],
+    "updated_at": "2026-11-30",
+    "pairs_well_with": [
+      "https://github.com/stephenlthorn/auto-identity-remove",
+      "https://github.com/soxoj/maigret",
+      "https://github.com/Lissy93/personal-security-checklist"
     ],
     "used_in_recipes": []
   }

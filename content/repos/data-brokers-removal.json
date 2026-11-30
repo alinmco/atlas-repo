@@ -1,0 +1,393 @@
+{
+  "slug": "data-brokers-removal",
+  "repo_url": "https://github.com/gary23w/f-ck_data_brokers",
+  "name": "f*ck_data_brokers",
+  "one_liner": "Trimite automat cereri de ștergere a datelor tale către sute de companii care le vând.",
+  "problem_solved": "Companiile numite „data brokers” îți strâng numele, adresa și telefonul și le vând fără să te întrebe. Să le ceri ștergerea una câte una, în scris, cu legea potrivită citată, durează săptămâni.",
+  "features": [
+    "Scrie scrisori de ștergere și de renunțare (opt-out) pentru sute de brokeri din registre oficiale",
+    "Citează legea din țara ta (CCPA, GDPR, UK GDPR, LGPD, PIPEDA și altele)",
+    "Trimite scrisorile din propria ta căsuță de email sau ți le dă gata de trimis",
+    "Citește răspunsurile brokerilor, spune ce înseamnă și scrie răspunsul",
+    "Trimite mementouri celor care tac și indică autoritatea la care depui plângere",
+    "Funcționează dintr-un singur fișier Python, fără dependențe și fără cont"
+  ],
+  "at_a_glance": {
+    "for_you_if": [
+      "Vrei să ceri ștergerea datelor tale de la brokeri, gratis, fără abonament.",
+      "Te descurci să rulezi o comandă într-un terminal și să trimiți email."
+    ],
+    "not_for_you_if": [
+      "Vrei ca cineva să facă tot și să verifice ștergerea în locul tău.",
+      "Nu vrei ca niște companii necunoscute să primească numele și emailul tău."
+    ],
+    "verdict": "O unealtă gratuită și transparentă pentru cereri legale în masă; nu garantează ștergerea și te obligă să dezvălui numele, emailul și orașul brokerilor."
+  },
+  "cost": {
+    "level": "gratuit complet",
+    "summary": "Gratuit: ai nevoie doar de Python și de o adresă de email gratuită. Nu folosește AI; dacă vrei, o poți conecta la un asistent AI prin MCP, dar nu e necesar.",
+    "ai_access": {
+      "mode": "nu folosește AI",
+      "detail": "README spune „no AI required”; AI-ul e opțional prin serverul MCP, iar costul depinde de aplicația AI aleasă de tine (nu se cere cheie API de la repo).",
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#use-it-with-your-ai"
+    },
+    "items": [
+      {
+        "what": "Python 3.8 sau mai nou",
+        "price": "gratuit (conform README)",
+        "required": true,
+        "source_url": "https://github.com/gary23w/f-ck_data_brokers#what-you-need"
+      },
+      {
+        "what": "O adresă de email (una gratuită ajunge; README recomandă una separată doar pentru asta)",
+        "price": "gratuit (conform README)",
+        "required": true,
+        "source_url": "https://github.com/gary23w/f-ck_data_brokers#what-you-need"
+      },
+      {
+        "what": "Parolă de aplicație pentru email, doar dacă vrei ca unealta să trimită singură scrisorile (cere verificare în doi pași la furnizor)",
+        "price": null,
+        "required": false,
+        "source_url": "https://github.com/gary23w/f-ck_data_brokers#sending-the-letters-for-free"
+      },
+      {
+        "what": "Aplicație AI cu suport MCP, doar pentru modul „cu AI” (aplicația și prețul ei le alegi tu)",
+        "price": null,
+        "required": false,
+        "source_url": "https://github.com/gary23w/f-ck_data_brokers#use-it-with-your-ai"
+      },
+      {
+        "what": "Agent Garrett, serviciul plătit al autorului care face același lucru pentru tine (separat de repo)",
+        "price": "CAD 4,99/lună (plan Agent); există și planurile Security CAD 13,37/lună și Max CAD 35/lună",
+        "required": false,
+        "source_url": "https://agent.garrettstimpson.ca/remove"
+      }
+    ]
+  },
+  "platforms": {
+    "windows": "da",
+    "mac": "da",
+    "linux": "da",
+    "note": "Testele automate rulează pe Linux, Windows și macOS (Python 3.8 și 3.13); README descrie programarea cu crontab pe Linux/macOS și cu Task Scheduler pe Windows.",
+    "source_url": "https://github.com/gary23w/f-ck_data_brokers/blob/main/.github/workflows/tests.yml"
+  },
+  "risk_flags": [
+    {
+      "flag": "trimite date în cloud",
+      "detail": "Din cod: numele tău complet, emailul (și un al doilea email, dacă îl dai), orașul, regiunea și țara ajung în scrisorile trimise fiecărui broker pe care îl alegi, adică la sute de companii, prin furnizorul tău de email (SMTP); butonul „Open in Gmail” din send.html deschide scrisoarea pe mail.google.com. Adresa stradală, data nașterii și actul de identitate nu se trimit.",
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#am-i-handing-my-details-to-brokers-who-never-heard-of-me"
+    },
+    {
+      "flag": "trimite date în cloud",
+      "detail": "În modul MCP asistentul tău AI află numele, emailul, orașul și răspunsurile brokerilor, deci ele ajung și la furnizorul AI-ului respectiv.",
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#use-it-with-your-ai"
+    },
+    {
+      "flag": "proiect instabil",
+      "detail": "Repo-ul a fost creat pe 2026-11-26 (versiunea din cod este 1.0.0), are doar câteva zile și commit-uri aproape orare; lista de brokeri și scrisorile se schimbă rapid.",
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers/commits/main"
+    }
+  ],
+  "audience_reason": "ușor de urmat din meniu, dar presupune terminal, o adresă de email și decizii despre ce date dai",
+  "setup_difficulty_reason": "un singur fișier Python, fără dependențe, fără chei și fără hardware special",
+  "analogy": "Ca un avocat-robot care trimite aceeași scrisoare recomandată, bine redactată, la sute de firme și apoi le reamintește, săptămână de săptămână, să răspundă.",
+  "how_it_works": [
+    "Pas 1: îi spui cine ești (nume complet, email, oraș, țara/legea care se aplică). Datele stau local, în ~/.fuck_data_brokers/state.json.",
+    "Pas 2: descarcă lista brokerilor din registrul public al Californiei (CPPA) și din lista inclusă în repo (brokers.json, cu registre din Oregon și Texas și brokeri raportați).",
+    "Pas 3: scrie câte 20 de scrisori odată, cu legea ta, ca ciorne .eml și ca pagină send.html cu butoane „deschide în email”.",
+    "Pas 4: scrisorile pleacă din căsuța ta (SMTP, dacă dai o parolă de aplicație) sau le trimiți tu din pagină; apoi unealta pornește un ceas de așteptare.",
+    "Pas 5: lipești răspunsul brokerului (sau unealta îl citește prin IMAP, doar citire); unealta îl clasifică, scrie răspunsul, trimite mementouri și, la refuz repetat, o notificare finală și ruta de plângere la autoritate."
+  ],
+  "first_steps": null,
+  "categories": [
+    "Securitate personală"
+  ],
+  "search_intents": [
+    "vreau să-mi șterg datele de la data brokers",
+    "vreau să trimit cereri GDPR de ștergere în masă",
+    "vreau să scap de site-urile care vând datele mele personale",
+    "vreau o alternativă gratuită la Incogni sau DeleteMe",
+    "vreau să opresc apelurile și spamul care vin din liste cu datele mele"
+  ],
+  "audience": "intermediar",
+  "setup_difficulty": "ușor",
+  "replaces": [
+    {
+      "service": "Incogni",
+      "service_url": "https://incogni.com/",
+      "price": "de la 5,99 EUR/lună facturat anual (plan Standard); 11,98 EUR/lună facturat lunar",
+      "price_source_url": "https://incogni.com/pricing",
+      "price_checked_at": "2026-11-30",
+      "replacement_level": "parțial",
+      "what_you_keep": [
+        "cereri de ștergere trimise brokerilor din registre oficiale",
+        "cereri în numele tău, cu legea țării tale citată",
+        "urmărirea răspunsurilor și a mementourilor"
+      ],
+      "what_you_lose": [
+        "execuție complet automată, fără pași manuali (formularele cu CAPTCHA le completezi tu)",
+        "citirea automată a răspunsurilor din inbox fără configurare (la repo e opțională, prin IMAP)",
+        "tablou de bord, suport uman și raportare gata făcută",
+        "acoperirea brokerilor lipsiți de email public sau care cer doar formular"
+      ],
+      "hidden_costs": [
+        "timpul tău: setare, alegerea brokerilor, lipirea răspunsurilor, completarea formularelor",
+        "datele tale (nume, email, oraș) ajung direct la brokeri, nu printr-un intermediar",
+        "nu verifici singur dacă brokerul te-a re-adăugat luna următoare, decât rulând din nou"
+      ]
+    },
+    {
+      "service": "Optery",
+      "service_url": "https://www.optery.com/",
+      "price": "Core 3,99 USD/lună (39 USD/an), Extended 14,99 USD/lună (149 USD/an), Ultimate 24,99 USD/lună (249 USD/an)",
+      "price_source_url": "https://www.optery.com/pricing/",
+      "price_checked_at": "2026-11-30",
+      "replacement_level": "parțial",
+      "what_you_keep": [
+        "cereri de ștergere și de renunțare la vânzare/partajare",
+        "acoperire din registre publice",
+        "controlul asupra a ce date oferi"
+      ],
+      "what_you_lose": [
+        "căutarea și dovezile (capturi de ecran) ale listărilor tale pe site-urile brokerilor",
+        "verificări automate periodice că datele nu au reapărut",
+        "completarea formularelor de către serviciu, inclusiv a celor cu CAPTCHA"
+      ],
+      "hidden_costs": [
+        "timp de configurare și de întreținere săptămânală",
+        "repo-ul nu îți arată ce are un broker despre tine înainte să trimiți cererea",
+        "proiect foarte nou (creat pe 2026-11-26): scrisorile și lista se pot schimba"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Pornești unealta și parcurgi meniul",
+      "scenario": "Ai descărcat fișierul fuck_data_brokers.py din repo și vrei să începi: meniul te duce pas cu pas prin profil, lista de brokeri, scrisori și trimitere.",
+      "prerequisites": [
+        "Python 3.8 sau mai nou (verifici cu python --version)",
+        "O adresă de email, una gratuită ajunge"
+      ],
+      "commands": [
+        "python --version",
+        "python fuck_data_brokers.py"
+      ],
+      "code": "",
+      "output_from_docs": null,
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#use-it-without-ai",
+      "kind": "instalare"
+    },
+    {
+      "title": "Alegi cui scrii și trimiți scrisorile",
+      "scenario": "Vrei să nu dai datele tale tuturor, ci doar brokerilor care par să te aibă (de exemplu site-uri de „people search”). Cauți, scrii scrisori doar pentru ei, sari peste ceilalți, apoi trimiți și pornești ceasul.",
+      "prerequisites": [
+        "Profilul completat în meniul „setup” (nume, email, oraș, legea ta)",
+        "Pentru „send”: o parolă de aplicație de la furnizorul de email (README), altfel folosești pagina send.html"
+      ],
+      "commands": [
+        "python fuck_data_brokers.py find \"people\"",
+        "python fuck_data_brokers.py letters --match \"people\"",
+        "python fuck_data_brokers.py skip \"advertising\"",
+        "python fuck_data_brokers.py send",
+        "python fuck_data_brokers.py sent all"
+      ],
+      "code": "",
+      "output_from_docs": null,
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#am-i-handing-my-details-to-brokers-who-never-heard-of-me",
+      "kind": "folosire"
+    },
+    {
+      "title": "Conectezi unealta la un asistent AI prin MCP",
+      "scenario": "Vrei ca asistentul tău AI să facă partea plictisitoare: să te întrebe cine ești, să ia lista, să scrie scrisorile și să citească răspunsurile. README spune că îți cere voie înainte să trimită ceva.",
+      "prerequisites": [
+        "O aplicație AI care acceptă servere MCP",
+        "Calea reală către fuck_data_brokers.py în loc de /path/to/"
+      ],
+      "commands": [],
+      "code": "{\n  \"mcpServers\": {\n    \"fuck_data_brokers\": {\n      \"command\": \"python\",\n      \"args\": [\"/path/to/fuck_data_brokers.py\", \"mcp\"]\n    }\n  }\n}\n\nApoi spui: \"Use fuck_data_brokers to get me deleted from data brokers.\"",
+      "output_from_docs": null,
+      "source_url": "https://github.com/gary23w/f-ck_data_brokers#use-it-with-your-ai",
+      "kind": "folosire"
+    }
+  ],
+  "connectors": {
+    "inputs": [
+      "date introduse de tine în meniu: nume complet, email (opțional al doilea email), oraș, regiune, țară și legea aplicabilă, salvate în state.json",
+      "lista brokerilor: registrul CPPA California (CSV, descărcat la cerere) și fișierul brokers.json din repo",
+      "textul răspunsurilor brokerilor, lipit de tine în comanda „reply” sau citit prin IMAP din căsuța ta"
+    ],
+    "outputs": [
+      "scrisori de ștergere ca fișiere .eml în folderul outbox și ca pagină send.html cu butoane „deschide în email”",
+      "pagină forms.html cu linkul formularului fiecărui broker și textul de copiat",
+      "emailuri trimise prin SMTP din căsuța ta (dacă folosești „send” sau „auto --send”)",
+      "stare în format JSON (state.json) și un raport de status în terminal"
+    ],
+    "pairs_well_with": [
+      {
+        "repo_url": "https://github.com/stephenlthorn/auto-identity-remove",
+        "name": "auto-identity-remove",
+        "why": "Acoperă brokerii care cer doar formular web, completat cu un browser automat; formularele pe care f*ck_data_brokers ți le dă pentru completare manuală pot fi lăsate în seama lui.",
+        "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/soxoj/maigret",
+        "name": "maigret",
+        "why": "Găsește conturile legate de un nume de utilizator, ca să vezi unde ești expus în afara registrelor de brokeri; lista găsită te ajută să alegi ce platforme adaugi cu comanda „add”.",
+        "in_catalog": true
+      },
+      {
+        "repo_url": "https://github.com/Lissy93/personal-security-checklist",
+        "name": "personal-security-checklist",
+        "why": "Listă de verificare pentru restul măsurilor de securitate personală (parole, conturi, confidențialitate), după ce ai trimis cererile de ștergere.",
+        "in_catalog": true
+      }
+    ],
+    "gaps_noticed": [
+      "Formularele cu CAPTCHA se completează manual; unealta doar îți dă datele de copiat.",
+      "Răspunsurile brokerilor se lipesc manual, în afară de varianta opțională cu citire IMAP, care cere parolă de aplicație.",
+      "Nu există o verificare ulterioară care să arate dacă un broker te-a re-adăugat; README spune doar „they say deleted”, nu „deleted”.",
+      "Brokerii care nu publică email și cer doar formular cu act de identitate sunt trimiși direct la plângerea la autoritate.",
+      "Lista de brokeri vine din registre din SUA; pentru UE, Brazilia sau altele README cere să adaugi manual brokerii din țara ta cu comanda „add”."
+    ]
+  },
+  "when_not_to_use": [
+    "Dacă nu vrei ca sute de firme necunoscute să afle că adresa ta de email și numele tău sunt reale: scrisoarea trebuie să conțină exact aceste date.",
+    "Dacă locuiești în California, DROP (privacy.ca.gov/drop) face aceeași treabă gratuit dintr-o singură cerere, iar README însuși îl recomandă în plus.",
+    "Dacă vrei garanția că datele sunt șterse și rămân șterse: brokerii pot re-cumpăra datele, iar unealta spune doar ce zice brokerul.",
+    "Dacă nu ai răbdare pentru muncă manuală (formulare, CAPTCHA, lipirea răspunsurilor, rulare periodică).",
+    "Dacă ai nevoie de acoperire în afara SUA: lista e făcută din registre americane și se completează cu contribuții noi."
+  ],
+  "alternatives": [
+    {
+      "name": "auto-identity-remove",
+      "url": "https://github.com/stephenlthorn/auto-identity-remove",
+      "difference": "Folosește un browser automat (Playwright) pentru formularele site-urilor de people-search; are o dependență de Node.js și poate trimite CAPTCHA unui serviciu plătit dacă îi dai o cheie."
+    },
+    {
+      "name": "Big-Ass Data Broker Opt-Out List",
+      "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
+      "difference": "O listă citibilă de brokeri cu pașii de ștergere, făcută pentru pași manuali, fără scrisori automate."
+    },
+    {
+      "name": "DeleteMe",
+      "url": "https://joindeleteme.com/",
+      "difference": "Serviciu plătit care face cererile pentru tine; prețul nu l-am putut citi pe pagina lor, deci nu îl public aici."
+    },
+    {
+      "name": "DROP (California)",
+      "url": "https://privacy.ca.gov/drop/",
+      "difference": "Serviciu gratuit al statului California: o singură cerere ajunge la toți brokerii înregistrați acolo (doar pentru rezidenți)."
+    }
+  ],
+  "tech_sheet": {
+    "license": "MIT",
+    "language": "Python",
+    "commit_sha": "ec4962aa52adfdb1b8de901c073d82fa1706df67",
+    "last_commit_date": "2026-11-29",
+    "stars": 2201,
+    "requirements": [
+      "Python 3.8 sau mai nou (verificat cu python --version)",
+      "Un terminal și fișierul fuck_data_brokers.py din repo (singurul fișier de rulat; brokers.json, more_brokers.json și platforms.json sunt date de lângă el)",
+      "O adresă de email (una gratuită e suficientă; README recomandă una separată doar pentru acest scop)",
+      "Opțional, pentru trimitere automată sau citire IMAP: parolă de aplicație de la furnizorul de email (Gmail, Outlook, Yahoo, iCloud), cu verificare în doi pași activată; se poate seta prin variabilele FDB_SMTP_PASS, FDB_SMTP_USER, FDB_SMTP_HOST",
+      "Opțional, pentru modul cu AI: o aplicație AI cu suport MCP (comanda: python fuck_data_brokers.py mcp)"
+    ]
+  },
+  "monetization": [
+    {
+      "model": "serviciu de instalare și configurare",
+      "what_you_sell": "Configurare asistată, o singură dată: instalezi și pornești unealta pentru persoane care nu stau la terminal, alegi împreună brokerii potriviți, programezi comanda săptămânală și explici cum se răspunde la refuzuri. Nu trimiți tu cererile în numele lor.",
+      "for_whom": "Persoane și familii care vor ștergere de date, dar nu vor să plătească un abonament lunar; profesii expuse (jurnaliști, avocați, agenți imobiliari)",
+      "license_check": {
+        "license": "MIT",
+        "commercial_use": "permis",
+        "conditions": "MIT cere păstrarea notei de copyright și a textului licenței în copiile distribuite; lista de brokeri e înregistrare publică (README spune că nu e acoperită de licență), deci verifică termenii registrului. Să lucrezi cu datele altora (nume, email) te face responsabil conform GDPR/CCPA; cere acord scris și nu stoca datele clienților."
+      },
+      "path": "folosești repo-ul direct",
+      "own_build_notes": null,
+      "demand_evidence": [
+        {
+          "name": "Incogni",
+          "url": "https://incogni.com/pricing",
+          "price": "de la 5,99 EUR/lună (facturat anual), 420+ brokeri",
+          "what_it_proves": "Există clienți care plătesc recurent ca cineva să trimită aceste cereri în locul lor.",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "name": "Optery",
+          "url": "https://www.optery.com/pricing/",
+          "price": "Core 3,99 USD/lună, Extended 14,99 USD/lună, Ultimate 24,99 USD/lună",
+          "what_it_proves": "Piață cu mai multe niveluri de preț pentru ștergere de date, inclusiv planuri de ordinul zecilor de dolari pe lună.",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "name": "Agent Garrett (serviciul autorului repo-ului)",
+          "url": "https://agent.garrettstimpson.ca/remove",
+          "price": "CAD 4,99/lună",
+          "what_it_proves": "Chiar autorul vinde varianta „făcută pentru tine” a aceleiași unelte, deci cererea există, dar și concurența vine de la el.",
+          "checked_at": "2026-11-30"
+        }
+      ],
+      "startup_cost": "Practic zero în bani; timp pentru a învăța unealta și legile care se aplică clienților tăi.",
+      "time_to_first_client": "necunoscut: depinde de cum ajungi la clienți; nu am date publice",
+      "difficulty": "mediu",
+      "risks": [
+        "Concurență gratuită: același repo, plus DROP gratuit pentru rezidenții din California.",
+        "Autorul are propriul serviciu plătit, iar prețul lui (CAD 4,99/lună) e foarte mic.",
+        "Responsabilitate legală pentru datele clienților; cere consult juridic înainte de a acționa în numele altcuiva.",
+        "Brokerii pot refuza cereri venite de la un terț fără autorizare; în plus nu poți garanta ștergerea.",
+        "Repo foarte nou (creat 2026-11-26): scrisorile și comenzile se pot schimba și poți primi cereri de suport."
+      ],
+      "first_steps": [
+        "Citește README-ul și întreabă un jurist ce acord scris îți trebuie de la un client.",
+        "Fă întâi cererile pentru tine, ca să înțelegi răspunsurile brokerilor.",
+        "Scrie o fișă de o pagină „ce date dai și ce nu” pentru clienți.",
+        "Propune configurarea unui singur client pilot, cu datele lui introduse de el în terminal."
+      ]
+    },
+    {
+      "model": "integrare pentru o nișă",
+      "what_you_sell": "Completarea listei de brokeri și a scrisorilor pentru o piață mai puțin acoperită (de exemplu brokeri de marketing direct din România sau din alte țări UE), cu surse și adrese verificate, apoi servicii de configurare pentru acea piață.",
+      "for_whom": "Persoane din țări cu GDPR unde lista de bază e făcută din registre din SUA",
+      "license_check": {
+        "license": "MIT",
+        "commercial_use": "permis",
+        "conditions": "Păstrezi nota MIT. Datele din registre publice nu sunt acoperite de licența repo-ului (README); cere surse proprii pentru fiecare broker adăugat, citează legea direct din text (cerință din CONTRIBUTING din README)."
+      },
+      "path": "folosești repo-ul direct",
+      "own_build_notes": null,
+      "demand_evidence": [
+        {
+          "name": "Incogni",
+          "url": "https://incogni.com/pricing",
+          "price": "de la 5,99 EUR/lună (facturat anual)",
+          "what_it_proves": "Se vinde ștergere de date și în euro; piața europeană există.",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "name": "Issue-uri de contribuție în repo (UE, Marea Britanie, Canada, Brazilia etc.)",
+          "url": "https://github.com/gary23w/f-ck_data_brokers/issues",
+          "price": null,
+          "what_it_proves": "Proiectul primește deja liste de brokeri din alte regiuni, deci lacuna e recunoscută și se completează rapid de comunitate.",
+          "checked_at": "2026-11-30"
+        }
+      ],
+      "startup_cost": "Zero în bani; timp de cercetare pe surse oficiale pentru fiecare broker.",
+      "time_to_first_client": "necunoscut",
+      "difficulty": "mediu",
+      "risks": [
+        "Alți contribuitori adaugă aceleași regiuni gratuit în repo-ul principal, deci avantajul tău poate dispărea.",
+        "Scrisorile sunt în engleză; pentru alte limbi trebuie verificate cu un jurist.",
+        "Liste greșite sau adrese moarte (un issue deja raportează un email care nu mai funcționează) cer mentenanță continuă."
+      ],
+      "first_steps": [
+        "Verifică în issue-urile repo-ului ce regiuni sunt deja acoperite, ca să nu dublezi munca.",
+        "Alege o țară, găsește registrul oficial sau dovada că un broker vinde date.",
+        "Deschide un issue cu numele brokerului, pagina de confidențialitate și linkul-dovadă, așa cum cere README."
+      ]
+    }
+  ],
+  "updated_at": "2026-11-30",
+  "notes_summary": "Am citit README-ul, codul, workflow-urile și lista de brokeri; nu am rulat nimic. Nu am găsit o poveste reală de utilizare, iar prețul DeleteMe nu a putut fi citit.",
+  "notes": "Slug ales: data-brokers-removal (numele repo-ului are caractere ciudate, iar issue #22 cere redenumirea repo-ului, deci linkul GitHub ar putea să se schimbe). Clonat în sandbox/f-ck-data-brokers, commit ec4962aa52adfdb1b8de901c073d82fa1706df67 (2026-11-29). Repo creat pe 2026-11-26; 2201 stele și 251 forkuri conform gh api azi; postat ca Show HN (259 puncte). Licența: fișierul LICENSE e MIT standard; README spune că lista de brokeri este înregistrare publică a statului California și nu e acoperită de licență. FLUX DE DATE (din cod): profilul (nume complet, email, opțional email2, oraș, regiune, țară, locul/legea) este salvat local în ~/.fuck_data_brokers/state.json (sau FDB_HOME). Singurele apeluri de rețea în cod: (1) fetch() către registrul CPPA California (REGISTRY_URL, doar GET, cu User-Agent 'fuck_data_brokers/1.0.0 (public registry list updater)', fără date personale); (2) smtplib către serverul SMTP al furnizorului tău de email (FREE_MAIL: gmail, outlook/hotmail/live, yahoo, icloud/me, sau FDB_SMTP_HOST), cu STARTTLS, parola citită din FDB_SMTP_PASS sau cerută și nesalvată; (3) imaplib IMAP4_SSL în citire (BODY.PEEK, INBOX readonly) la același furnizor, doar pentru mesaje cu referința req-xxxxxxxx în subiect. Scrisoarea către broker conține numele complet, emailul (și email2), orașul/regiunea/țara; nu conține stradă, dată de naștere sau act (details() din cod). Pagina send.html include linkuri mailto și un buton „Open in Gmail” (mail.google.com/?view=cm cu textul scrisorii în URL): dacă îl apeși, Google primește textul. Nu am găsit telemetrie, analytics sau apeluri către serverul autorului în fuck_data_brokers.py (grep pe urllib, requests, socket, webbrowser, agent.garrett). Modul MCP (mcp_serve) citește JSON pe stdin și scrie pe stdout, fără rețea; datele ajung la furnizorul AI al clientului tău MCP. Agent Garrett (agent.garrettstimpson.ca) este un serviciu separat, plătit; pagina lui spune că stochează criptat profilul (nume, oraș), cere autorizare semnată, permite autentificare cu Facebook/Google/email și măsurare publicitară opțională cu Meta/Google (nu am citit codul serviciului). Autorul spune în README că rulează totul local; contestarea din HN: scrisoarea dă brokerilor numele, emailul și orașul (README recunoaște acest compromis). Diferențe numerice: README spune „600+”, apoi „750+” brokeri; brokers.json conține 1642 intrări (inclusiv 61 platforme și 104 brokeri raportați), iar commit-ul automat spune 887 brokeri; folosesc „sute” în text. Prețuri verificate azi: Incogni (incogni.com/pricing: Standard 5,99 EUR/lună anual, 11,98 EUR/lună lunar, 420+ brokeri), Optery (optery.com/pricing: Core 3,99 USD/lună sau 39 USD/an, Extended 14,99/149, Ultimate 24,99/249; pagina text mare, am citit doar primele 100000 de caractere), Agent Garrett (agent.garrettstimpson.ca/remove). DeleteMe: pagina de prețuri nu afișa sumele la citire automată, iar articolul din help center a dat 403; un rezultat de căutare indică 129 USD/an pentru plan individual, dar nu l-am verificat direct, deci nu l-am pus ca preț. Primii pași: nu am găsit o experiență reală potrivită. Am căutat pe Hacker News (thread-ul Show HN 50658191, citit integral: doar reacții și opinii, nimeni nu descrie un proiect propriu cu unealta; autorul repo-ului postează), în căutarea web generală și pe dev.to (nimic despre acest repo). Repo-ul are doar câteva zile. Pe Reddit nu am încercat. Perechi: am verificat cu gh api că auto-identity-remove (MIT, push 2026-11-23, 912 stele), maigret (MIT, push 2026-11-29) și personal-security-checklist (push 2026-11-01, licență NOASSERTION) sunt active. Maigret și checklist-ul sunt legături tematice, nu un flux direct de fișiere. Nu am rulat nimic din cod; comenzile din exemple vin din README. README-ul nu arată output pentru comenzile folosite, deci output_from_docs este null. Legal: nu dau sfaturi juridice; citarea legilor în scrisori e făcută de autor, iar eficacitatea depinde de fiecare broker și de legea ta."
+}

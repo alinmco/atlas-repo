@@ -343,7 +343,9 @@
     "term": "MCP",
     "aliases": [
       "servere MCP",
-      "Model Context Protocol"
+      "Model Context Protocol",
+      "server MCP",
+      "serverul MCP"
     ],
     "explanation": "standard prin care agenții AI folosesc unelte externe"
   },
@@ -1648,7 +1650,8 @@
     "term": "GDPR",
     "aliases": [
       "RGPD",
-      "Regulamentul general privind protecția datelor"
+      "Regulamentul general privind protecția datelor",
+      "UK GDPR"
     ],
     "explanation": "legea europeană care protejează datele personale"
   },
@@ -1685,7 +1688,8 @@
   {
     "term": "CAPTCHA",
     "aliases": [
-      "test anti-bot"
+      "test anti-bot",
+      "CAPTCHA-uri"
     ],
     "explanation": "test care verifică dacă ești om, nu robot"
   },
@@ -3227,5 +3231,48 @@
       "findings"
     ],
     "explanation": "Fișier JSON cu descoperirile de securitate, într-o structură fixă"
+  },
+  {
+    "term": "data broker",
+    "aliases": [
+      "data brokers",
+      "brokeri de date",
+      "brokerii",
+      "brokeri",
+      "broker",
+      "brokerul"
+    ],
+    "explanation": "Firmă care adună și vinde datele personale ale oamenilor"
+  },
+  {
+    "term": "opt-out",
+    "aliases": [
+      "opt-out-ul",
+      "renunțare la vânzare"
+    ],
+    "explanation": "Cerere prin care ceri să nu-ți mai fie vândute datele"
+  },
+  {
+    "term": "SMTP",
+    "aliases": [],
+    "explanation": "Protocolul prin care un program trimite email din căsuța ta"
+  },
+  {
+    "term": "IMAP",
+    "aliases": [],
+    "explanation": "Protocolul prin care un program citește emailurile din căsuța ta"
+  },
+  {
+    "term": "parolă de aplicație",
+    "aliases": [
+      "parola de aplicație",
+      "app password"
+    ],
+    "explanation": "Parolă specială, doar pentru un program, creată în contul de email"
+  },
+  {
+    "term": "CCPA",
+    "aliases": [],
+    "explanation": "Legea din California despre datele personale ale consumatorilor"
   }
 ]

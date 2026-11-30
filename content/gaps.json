@@ -793,5 +793,30 @@
     "gap": "Nu există o estimare a costului în tokeni înainte de rulare, doar un buget opțional de agenți.",
     "source_slug": "security-audit-skill",
     "added_at": "2026-11-14"
+  },
+  {
+    "gap": "Formularele cu CAPTCHA se completează manual; unealta doar îți dă datele de copiat.",
+    "source_slug": "data-brokers-removal",
+    "added_at": "2026-11-30"
+  },
+  {
+    "gap": "Răspunsurile brokerilor se lipesc manual, în afară de varianta opțională cu citire IMAP, care cere parolă de aplicație.",
+    "source_slug": "data-brokers-removal",
+    "added_at": "2026-11-30"
+  },
+  {
+    "gap": "Nu există o verificare ulterioară care să arate dacă un broker te-a re-adăugat; README spune doar „they say deleted”, nu „deleted”.",
+    "source_slug": "data-brokers-removal",
+    "added_at": "2026-11-30"
+  },
+  {
+    "gap": "Brokerii care nu publică email și cer doar formular cu act de identitate sunt trimiși direct la plângerea la autoritate.",
+    "source_slug": "data-brokers-removal",
+    "added_at": "2026-11-30"
+  },
+  {
+    "gap": "Lista de brokeri vine din registre din SUA; pentru UE, Brazilia sau altele README cere să adaugi manual brokerii din țara ta cu comanda „add”.",
+    "source_slug": "data-brokers-removal",
+    "added_at": "2026-11-30"
   }
 ]

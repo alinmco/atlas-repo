@@ -733,5 +733,12 @@
     "suggested_by": "security-audit-skill",
     "why": "Caută secrete uitate în istoricul Git; rezultatul lui (raport JSON) arată ce chei trebuie rotite, ceea ce un audit de cod nu acoperă complet.",
     "added_at": "2026-11-14"
+  },
+  {
+    "repo_url": "https://github.com/stephenlthorn/auto-identity-remove",
+    "name": "auto-identity-remove",
+    "suggested_by": "data-brokers-removal",
+    "why": "Acoperă brokerii care cer doar formular web, completat cu un browser automat; formularele pe care f*ck_data_brokers ți le dă pentru completare manuală pot fi lăsate în seama lui.",
+    "added_at": "2026-11-30"
   }
 ]

@@ -194,6 +194,12 @@
         "name": "Privacy Guides",
         "why": "Dacă vrei un al doilea ghid de confidențialitate, îl poți citi în paralel pentru a compara recomandările de programe.",
         "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/gary23w/f-ck_data_brokers",
+        "name": "f*ck_data_brokers",
+        "why": "Listă de verificare pentru restul măsurilor de securitate personală (parole, conturi, confidențialitate), după ce ai trimis cererile de ștergere.",
+        "in_catalog": true
       }
     ],
     "gaps_noticed": [

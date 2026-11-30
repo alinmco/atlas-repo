@@ -291,6 +291,12 @@
         "name": "mailcat",
         "why": "Tot din FAQ-ul Maigret: verifică în ce servicii de e-mail există o adresă găsită de Maigret într-un profil.",
         "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/gary23w/f-ck_data_brokers",
+        "name": "f*ck_data_brokers",
+        "why": "Găsește conturile legate de un nume de utilizator, ca să vezi unde ești expus în afara registrelor de brokeri; lista găsită te ajută să alegi ce platforme adaugi cu comanda „add”.",
+        "in_catalog": true
       }
     ],
     "gaps_noticed": [
