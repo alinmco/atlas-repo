@@ -818,5 +818,30 @@
     "gap": "Lista de brokeri vine din registre din SUA; pentru UE, Brazilia sau altele README cere să adaugi manual brokerii din țara ta cu comanda „add”.",
     "source_slug": "data-brokers-removal",
     "added_at": "2026-11-30"
+  },
+  {
+    "gap": "Nu există un instalator unic pentru toate mărcile: Google TV cere ADB, LG cere Python și Developer Mode, Samsung cere un instalator terț (TizenBrew)",
+    "source_slug": "free-my-tv",
+    "added_at": "2026-12-03"
+  },
+  {
+    "gap": "Pe LG, Developer Mode expiră după ~40 de zile și trebuie prelungit manual sau programat cu un script rulat periodic",
+    "source_slug": "free-my-tv",
+    "added_at": "2026-12-03"
+  },
+  {
+    "gap": "APK-ul din release nu are cheie TMDB; recomandările cer o cheie introdusă pe televizor (cu QR sau cu telecomanda)",
+    "source_slug": "free-my-tv",
+    "added_at": "2026-12-03"
+  },
+  {
+    "gap": "Pe Samsung 2016-2018 și unele modele LG, lista de aplicații sau butoanele nu merg complet, conform README",
+    "source_slug": "free-my-tv",
+    "added_at": "2026-12-03"
+  },
+  {
+    "gap": "Nu există o interfață grafică de instalare pentru neprogramatori; calea „ușoară” cere un asistent AI",
+    "source_slug": "free-my-tv",
+    "added_at": "2026-12-03"
   }
 ]

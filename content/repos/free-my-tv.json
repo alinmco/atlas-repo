@@ -1,0 +1,361 @@
+{
+  "slug": "free-my-tv",
+  "repo_url": "https://github.com/simbasjungles/free-my-tv",
+  "name": "Free My TV",
+  "one_liner": "Ecran de start fără reclame pentru televizoare Google TV, LG și Samsung.",
+  "problem_solved": "Ecranul de start al multor televizoare inteligente e plin de reclame, rânduri sponsorizate și promoții pe care nu le-ai cerut. Vrei un ecran curat, cu aplicațiile tale, pe care să-l poți și anula.",
+  "features": [
+    "Ecran de start fără reclame, cu raftul tău de aplicații",
+    "3-6 recomandări pe oră din aplicațiile pe care le ai deja (TMDB)",
+    "Vreme, răsărit/apus și, opțional, prețuri crypto",
+    "„Continuă vizionarea” pe Google TV și Android TV",
+    "Economizor de ecran cu ceas și poze",
+    "Buton de revenire la ecranul original al televizorului"
+  ],
+  "at_a_glance": {
+    "for_you_if": [
+      "Ai un televizor Google TV, LG sau Samsung și te irită reclamele de pe ecranul de start.",
+      "Te descurci să urmezi pași pe calculator și să pornești modul dezvoltator pe televizor."
+    ],
+    "not_for_you_if": [
+      "Vrei ceva instalat dintr-un magazin, cu un click, fără modul dezvoltator.",
+      "Nu vrei nici cel mai mic risc pentru televizor sau pentru garanția lui."
+    ],
+    "verdict": "Instalare de ~10 minute, gratuită și reversibilă din meniu, dar modifică setările televizorului (oprește aplicații ale producătorului); pe modele rare s-au raportat blocaje la pornire: un CVTE a rămas la logo, iar un Huawei a revenit doar după resetare din fabrică."
+  },
+  "cost": {
+    "level": "gratuit complet",
+    "summary": "Gratuit (licență MIT); cheia TMDB e gratuită pentru uz necomercial. Asistentul AI e doar opțional pentru instalare și merge cu abonament Claude Pro/Max sau cu cheie API.",
+    "ai_access": {
+      "mode": "abonament sau API",
+      "detail": "Aplicația în sine nu folosește AI; README propune ca instalarea să fie făcută de un asistent (Claude Code, Codex sau Antigravity), dar există și instalarea manuală sau cu APK gata făcut. Claude Code acceptă login cu abonament Pro/Max sau cheie API.",
+      "source_url": "https://code.claude.com/docs/en/authentication"
+    },
+    "items": [
+      {
+        "what": "Cheie API TMDB (pentru recomandările în trend; fără ea ecranul merge, dar fără recomandări)",
+        "price": "gratuit, doar pentru uz necomercial; uzul comercial cere licență de la TMDB",
+        "required": false,
+        "source_url": "https://developer.themoviedb.org/docs/faq"
+      },
+      {
+        "what": "Claude Code (opțional, doar pentru instalare asistată)",
+        "price": "Pro: 17 USD/lună la plată anuală, 20 USD/lună la plată lunară; Max: de la 100 USD/lună (claude.com/pricing, verificat 2026-12-03)",
+        "required": false,
+        "source_url": "https://claude.com/pricing"
+      },
+      {
+        "what": "Cont gratuit de dezvoltator LG (doar pentru televizoare LG)",
+        "price": "gratuit, conform README",
+        "required": false,
+        "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#lg-tvs-webos"
+      },
+      {
+        "what": "Cont Samsung (doar pe televizoare Samsung 2023 și mai noi, pentru semnarea aplicației)",
+        "price": null,
+        "required": false,
+        "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#samsung-tvs-tizen"
+      },
+      {
+        "what": "Open-Meteo (prognoza meteo, folosit automat)",
+        "price": "gratuit pentru uz necomercial; planurile comerciale nu au prețuri afișate pe pagină",
+        "required": true,
+        "source_url": "https://open-meteo.com/en/pricing"
+      },
+      {
+        "what": "Cheie Watchmode (opțional, deschide titlul direct în aplicație)",
+        "price": null,
+        "required": false,
+        "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#how-it-works"
+      },
+      {
+        "what": "Un televizor Google TV / Android TV / LG webOS / Samsung Tizen compatibil, sau un streamer Google TV pe HDMI",
+        "price": null,
+        "required": true,
+        "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#any-tv"
+      }
+    ]
+  },
+  "platforms": {
+    "windows": "da",
+    "mac": "da",
+    "linux": "da",
+    "note": "Aplicația rulează pe televizor (Google TV/Android TV, LG webOS, Samsung Tizen; Fire TV parțial). Coloanele se referă la calculatorul de pe care instalezi: pentru build-ul manual README indică Git Bash sau WSL pe Windows; pentru Linux dă doar pașii JDK + SDK; scripturile LG/Samsung cer Python 3.",
+    "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#the-manual-way"
+  },
+  "risk_flags": [
+    {
+      "flag": "modifică setările altor programe",
+      "detail": "Pe Google TV/Android TV oprește (fără dezinstalare) ecranul de start original, economizorul de ecran și o listă de aplicații ale producătorului, cu comenzi ADB (pm disable-user).",
+      "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#what-it-changes"
+    },
+    {
+      "flag": "trimite date în cloud",
+      "detail": "Televizorul contactează TMDB, Open-Meteo (cu coordonatele orașului tău) și, dacă e activat, Binance, RPDB, Trakt, Plex etc.; versiunea APK verifică săptămânal GitHub pentru actualizări.",
+      "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#privacy"
+    },
+    {
+      "flag": "cere cont",
+      "detail": "Pentru recomandări ai nevoie de un cont gratuit TMDB; pe LG, de un cont de dezvoltator LG; pe Samsung 2023+, de un cont Samsung.",
+      "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#install"
+    },
+    {
+      "flag": "proiect instabil",
+      "detail": "Proiect nou (creat în octombrie 2026) cu 114 probleme deschise. Blocaje la pornire: un televizor CVTE a rămas la logo după ce ecranul original a fost oprit (recuperat prin cablu, issue #574); pe un Huawei a revenit doar după resetare din fabrică (README, secțiunea „Any TV”).",
+      "source_url": "https://github.com/simbasjungles/free-my-tv/issues/574"
+    }
+  ],
+  "audience_reason": "pașii sunt clari, dar cer modul dezvoltator pe televizor, comenzi pe calculator și acceptarea unor riscuri",
+  "setup_difficulty_reason": "~10 minute după documentație, dar cu mod dezvoltator, ADB și, pe LG/Samsung, instalatoare și conturi separate",
+  "analogy": "E ca și cum ai schimba vitrina unui magazin: marfa rămâne la fel, dar dispar afișele plătite de alții, iar cu un buton readuci vitrina veche.",
+  "how_it_works": [
+    "Pasul 1 (intrare): pornești modul dezvoltator/depanarea USB pe televizor și îi afli adresa IP; opțional iei o cheie gratuită TMDB.",
+    "Pasul 2 (instalare): pui pe televizor fișierul APK (Google TV) sau o aplicație pachetată de scripturile din repo (LG .ipk, Samsung .wgt), manual sau cu un asistent AI.",
+    "Pasul 3 (activare): pe Google TV aplicația își dă singură comenzi ADB și devine ecranul de start, oprind ecranul original și aplicațiile-promo; pe LG și Samsung rămâne o aplicație pe care o deschizi.",
+    "Pasul 4 (ieșire): vezi un ecran cu raftul tău de aplicații, recomandări din TMDB, vreme și economizor de ecran.",
+    "Pasul 5 (siguranță): dacă aplicația cade de trei ori în cinci minute, un „watchdog” readuce ecranul original; manual, alegi „Original” din meniu."
+  ],
+  "first_steps": null,
+  "categories": [
+    "Personalizare televizor",
+    "Eliminare reclame"
+  ],
+  "search_intents": [
+    "vreau să scap de reclamele de pe ecranul de start al televizorului",
+    "vreau un ecran de start curat pe Google TV",
+    "vreau să înlocuiesc launcherul televizorului meu LG sau Samsung",
+    "vreau să văd vremea și recomandări pe televizor fără reclame",
+    "vreau o alternativă gratuită la un launcher de televizor plătit"
+  ],
+  "audience": "intermediar",
+  "setup_difficulty": "mediu",
+  "replaces": [
+    {
+      "service": "Dispatch Launcher (launcher plătit, fără reclame, pentru Android TV/Google TV)",
+      "service_url": "https://www.androidauthority.com/dispatch-launcher-android-google-tv-3472797/",
+      "price": "9,99 USD licență pe viață sau 0,99 USD/lună, după 14 zile de probă (după un articol din 2024-08-19; nu am găsit pagina oficială a prețului)",
+      "price_source_url": "https://www.androidauthority.com/dispatch-launcher-android-google-tv-3472797/",
+      "price_checked_at": "2026-12-03",
+      "replacement_level": "parțial",
+      "what_you_keep": [
+        "Ecran de start fără reclame pe Google TV/Android TV",
+        "Raft propriu de aplicații și integrare Plex (opțional, după autentificare)"
+      ],
+      "what_you_lose": [
+        "Instalare dintr-un magazin de aplicații (dedus; la Free My TV documentația cere ADB și modul dezvoltator)",
+        "Un produs comercial cu suport; la Free My TV suportul e prin issues pe GitHub",
+        "Nu am comparat funcție cu funcție: lista exactă de funcții Dispatch nu a fost verificată"
+      ],
+      "hidden_costs": [
+        "Timp de configurare (~10 minute după README)",
+        "Cheie TMDB gratuită de creat",
+        "Risc de a bloca televizorul pe modele rare (vezi issue #574)",
+        "Dacă schimbi televizorul sau resetezi din fabrică, reinstalezi (setările se pot exporta într-un fișier)"
+      ]
+    },
+    {
+      "service": "Projectivy Launcher (launcher gratuit cu versiune Premium, aplicație închisă)",
+      "service_url": "https://play.google.com/store/apps/details?id=com.spocky.projengmenu",
+      "price": null,
+      "price_source_url": "https://play.google.com/store/apps/details?id=com.spocky.projengmenu",
+      "price_checked_at": "2026-12-03",
+      "replacement_level": "doar pentru cazuri simple",
+      "what_you_keep": [
+        "Ecran de start fără reclame, pe Google TV/Android TV",
+        "Cod deschis (MIT), pe care îl poți modifica"
+      ],
+      "what_you_lose": [
+        "Projectivy are o versiune gratuită cu funcții limitate și una Premium (prețul nu s-a putut citi: pagina Google Play nu se afișează în unealta mea)",
+        "Nu am verificat dacă Projectivy acoperă LG sau Samsung (aplicație Android)"
+      ],
+      "hidden_costs": [
+        "Instalare cu ADB și mod dezvoltator în loc de magazin",
+        "Free My TV e nou; Projectivy are mai mulți ani de uz"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Instalarea APK-ului gata făcut pe Google TV / Android TV",
+      "scenario": "Ai pornit USB debugging pe televizor (Setări → Sistem → Despre → apeși de 7 ori pe „Android TV OS build”, apoi Opțiuni dezvoltator → USB debugging) și ai notat adresa IP. Descarci FreeMyTV.apk din ultima versiune publicată și rulezi comenzile de mai jos de pe calculator. Apoi, pe televizor: Free My TV → Home Screen → Free My TV și accepți „Allow USB debugging?”.",
+      "prerequisites": [
+        "Un televizor Google TV sau Android TV (Android 8 sau mai nou)",
+        "Calculator în aceeași rețea Wi-Fi, cu adb instalat",
+        "FreeMyTV.apk de pe pagina de release"
+      ],
+      "commands": [
+        "adb connect 192.168.1.50:5555",
+        "adb install -r FreeMyTV.apk"
+      ],
+      "code": null,
+      "output_from_docs": null,
+      "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#the-ready-apk",
+      "kind": "instalare"
+    },
+    {
+      "title": "Salvarea setărilor pe calculator și revenirea la ecranul original",
+      "scenario": "Înainte de o dezinstalare sau o resetare din fabrică, salvezi alegerile tale pe calculator (după ce, pe televizor, ai ales Home Settings → Export settings). Pentru a reveni la ecranul din fabrică, pe televizor alegi Free My TV → Home Screen → Original; după aceea poți dezinstala aplicația din Setări → Aplicații. Comanda „push” trimite fișierul înapoi.",
+      "prerequisites": [
+        "Free My TV instalat și activ",
+        "Python 3 și folderul repo-ului pe calculator",
+        "Adresa IP a televizorului"
+      ],
+      "commands": [
+        "python3 tools/settings.py <TV IP> pull",
+        "python3 tools/settings.py <TV IP> push"
+      ],
+      "code": null,
+      "output_from_docs": null,
+      "source_url": "https://github.com/simbasjungles/free-my-tv/blob/eb943afe0b713b2b947c096ee1e7ff0ee0430a40/README.md#going-back",
+      "kind": "folosire"
+    }
+  ],
+  "connectors": {
+    "inputs": [
+      "Fișier APK (FreeMyTV.apk) instalat prin adb; pe LG un pachet .ipk, pe Samsung un pachet .wgt, generate de scripturile din repo",
+      "Fișier config.properties cu câmpuri precum tmdb_key, tmdb_region, latitude, longitude, city, theme, language, show_crypto",
+      "Adresa IP a televizorului (și parola/cheia afișată de modul dezvoltator pe LG)",
+      "Date de la TMDB, Open-Meteo și, opțional, Binance, Watchmode, RPDB, Trakt, Plex, Immich, Home Assistant"
+    ],
+    "outputs": [
+      "Ecran de start și economizor de ecran pe televizor",
+      "Fișier de setări exportat de pe televizor (tools/settings.py pull) și repus cu push",
+      "Fișier log al aplicației, vizibil cu adb logcat -s FreeMyTV"
+    ],
+    "pairs_well_with": [
+      {
+        "repo_url": "https://github.com/webosbrew/webos-homebrew-channel",
+        "name": "webOS Homebrew Channel",
+        "why": "Pe LG, adaugi adresa repo-ului Free My TV în Homebrew Channel și instalezi direct de pe televizor, fără calculator (README o descrie).",
+        "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/reisxd/TizenBrewInstaller",
+        "name": "TizenBrew Installer",
+        "why": "Pe Samsung, README îl folosește ca instalator: introduci „simbasjungles/free-my-tv” și aplicația ajunge pe televizor.",
+        "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/immich-app/immich",
+        "name": "Immich",
+        "why": "Pozele din serverul tău Immich (adresă și cheie în setări) pot apărea ca economizor de ecran; ieșirea Immich devine intrare pentru Free My TV.",
+        "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/home-assistant/core",
+        "name": "Home Assistant",
+        "why": "Cu home_assistant_url setat, sertarul de jos citește starea entităților alese și apasă butoanele tale (lumini, scene), conform README.",
+        "in_catalog": false
+      },
+      {
+        "repo_url": "https://github.com/yuliskov/SmartTube",
+        "name": "SmartTube",
+        "why": "Dedus, nedocumentat în README: o aplicație YouTube alternativă instalată pe televizor poate apărea pe raftul de aplicații al Free My TV, ca orice altă aplicație.",
+        "in_catalog": false
+      }
+    ],
+    "gaps_noticed": [
+      "Nu există un instalator unic pentru toate mărcile: Google TV cere ADB, LG cere Python și Developer Mode, Samsung cere un instalator terț (TizenBrew)",
+      "Pe LG, Developer Mode expiră după ~40 de zile și trebuie prelungit manual sau programat cu un script rulat periodic",
+      "APK-ul din release nu are cheie TMDB; recomandările cer o cheie introdusă pe televizor (cu QR sau cu telecomanda)",
+      "Pe Samsung 2016-2018 și unele modele LG, lista de aplicații sau butoanele nu merg complet, conform README",
+      "Nu există o interfață grafică de instalare pentru neprogramatori; calea „ușoară” cere un asistent AI"
+    ]
+  },
+  "when_not_to_use": [
+    "Dacă nu vrei să modifici deloc televizorul: aplicația oprește ecranul original și aplicații ale producătorului pe Google TV/Android TV. README spune că nu atinge root-ul și nu dezinstalează nimic, dar nu spune nimic despre garanție; întreabă producătorul înainte (MIT: „AS IS”, fără garanții).",
+    "Pe televizoare nelistate sau cu firmware neobișnuit: README spune că pe Huawei (HarmonyOS), Kalley 43G200 și unele televizoare CVTE aplicația rămâne doar o aplicație de deschis, iar un Huawei a revenit doar după resetare din fabrică. Un televizor HQ (CVTE) a rămas blocat la logo după ce ecranul original a fost oprit și a fost recuperat prin cablu și ADB (issue #574).",
+    "Pe Chromecast cu Google TV: din documentație, telefoanele și Chrome nu mai pot face cast cât timp e activ modul Free My TV (revine cu „Original” și repornire).",
+    "Pe Google TV, căutarea vocală pentru filme/seriale poate eșua („Sorry, I don't understand”), pentru că aplicația-gazdă Google TV e oprită.",
+    "Dacă nu vrei ca televizorul să rămână cu depanarea USB/ADB activă: aplicația își dă comenzi prin ADB-ul televizorului (dedus din secțiunea „How it works”); modul dezvoltator trebuie să rămână pornit pentru comutare.",
+    "Dacă vrei să vinzi serviciul comercial cu cheia TMDB proprie: TMDB cere licență pentru uz comercial.",
+    "Dacă ai nevoie de suport garantat: e un proiect nou (octombrie 2026), cu 114 probleme deschise și întreținut de o persoană; nu există suport comercial."
+  ],
+  "alternatives": [
+    {
+      "name": "Projectivy Launcher",
+      "url": "https://play.google.com/store/apps/details?id=com.spocky.projengmenu",
+      "difference": "Aplicație închisă, din Google Play, cu versiune Premium; mai ușor de instalat, dar nu poți citi codul."
+    },
+    {
+      "name": "Dispatch Launcher",
+      "url": "https://www.androidauthority.com/dispatch-launcher-android-google-tv-3472797/",
+      "difference": "Launcher comercial fără reclame, plătit; fără instalare prin ADB (după articolul din 2024)."
+    },
+    {
+      "name": "LtvLauncher",
+      "url": "https://github.com/leanbitlab-org/LtvLauncher",
+      "difference": "Launcher open-source (GPL-3.0) pentru Android TV; licență cu condiții mai stricte decât MIT; nu l-am citit în detaliu."
+    },
+    {
+      "name": "FreeMyTvWebOS",
+      "url": "https://github.com/danielthejoker18/FreeMyTvWebOS",
+      "difference": "Proiectul MIT de la care, după credits, pornește varianta LG; nu am verificat dacă e activ."
+    }
+  ],
+  "tech_sheet": {
+    "license": "MIT",
+    "language": "Java (Android), JavaScript (LG/Samsung), Python (scripturi)",
+    "commit_sha": "eb943afe0b713b2b947c096ee1e7ff0ee0430a40",
+    "last_commit_date": "2026-12-01",
+    "stars": 6912,
+    "requirements": [
+      "Un televizor Google TV sau Android TV (Android 8+), LG webOS 3+ sau Samsung Tizen (2015+), sau un streamer Google TV conectat prin HDMI",
+      "Calculator în aceeași rețea Wi-Fi cu televizorul (Windows cu Git Bash sau WSL, macOS sau Linux)",
+      "Pe televizor: modul dezvoltator și USB debugging pornite (Google TV/Android TV); pe LG, aplicația Developer Mode și cont gratuit de dezvoltator LG; pe Samsung, Developer mode și TizenBrew Installer (cont Samsung pe modele 2023+)",
+      "adb (Android platform-tools) pentru Google TV/Android TV; Python 3 pentru LG, Samsung și scriptul tools/settings.py",
+      "Pentru build manual: JDK 17+, Android SDK command-line tools (build-tools 34.0.0, platform android-34)",
+      "Cheie API TMDB gratuită (themoviedb.org), opțională, pentru recomandări",
+      "Opțional: un asistent AI de cod (Claude Code, Codex sau Antigravity) pentru instalare asistată"
+    ]
+  },
+  "monetization": [
+    {
+      "model": "serviciu de instalare și configurare",
+      "what_you_sell": "Instalarea și configurarea Free My TV pe televizorul clientului (oraș, limbă, raft de aplicații, cheia TMDB a clientului), cu verificare a modelului și explicarea modului de revenire la ecranul original.",
+      "for_whom": "Proprietari de televizoare Google TV, LG sau Samsung, mai puțin tehnici, care vor un ecran fără reclame dar nu vor să pornească singuri modul dezvoltator și ADB.",
+      "license_check": {
+        "license": "MIT",
+        "commercial_use": "permis cu condiții",
+        "conditions": "MIT permite uz comercial; păstrezi nota de copyright și textul licenței dacă redistribui codul. Termenii serviciilor de date nu sunt acoperiți de MIT: TMDB nu permite uz comercial fără acord separat (clientul își folosește propria cheie pentru uz personal, nu o cheie a ta), Open-Meteo e gratuit doar pentru uz necomercial, iar numele aplicațiilor și logourile aparțin proprietarilor lor. Nu folosi numele Free My TV ca și cum ai fi proiectul oficial."
+      },
+      "path": "folosești repo-ul direct",
+      "own_build_notes": null,
+      "demand_evidence": [
+        {
+          "name": "Dispatch Launcher",
+          "url": "https://www.androidauthority.com/dispatch-launcher-android-google-tv-3472797/",
+          "price": "9,99 USD licență pe viață sau 0,99 USD/lună (articol din 2024-08-19)",
+          "what_it_proves": "Oamenii plătesc pentru un ecran de start fără reclame pe Google TV, deci problema e reală; nu dovedește că plătesc pentru instalare.",
+          "checked_at": "2026-12-03"
+        },
+        {
+          "name": "Geek Squad TV & Home Theatre Setup (Best Buy Canada)",
+          "url": "https://www.bestbuy.ca/en-ca/services/geek-squad-tv-home-theatre-setup/blt29e79cae4586a68e",
+          "price": null,
+          "what_it_proves": "Există o piață pentru instalarea și configurarea televizoarelor la domiciliu; prețurile apar doar în fragmentele căutării (de la ~250 CAD, inclusiv montaj), iar pagina oficială nu s-a putut deschide din mediul meu (403).",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "startup_cost": "Aproape zero: un calculator, adb/Python și televizoare de test; timp pentru a testa pe câteva modele.",
+      "time_to_first_client": "Nu se poate estima; depinde de canalul prin care ajungi la clienți.",
+      "difficulty": "mediu",
+      "risks": [
+        "Concurență gratuită: README + asistent AI permit oricui să instaleze singur în ~10 minute",
+        "Răspundere: poți bloca televizorul clientului (cazul CVTE din issue #574) sau pierde garanția; folosește un acord scris și limitează la modele deja raportate ca funcționale",
+        "Instalarea cere acces în rețeaua locală și acceptarea de prompturi pe televizor, deci de obicei vizită la fața locului",
+        "Proiect nou și rapid în schimbare (versiuni la câteva zile); actualizările pot cere mentenanță",
+        "Termenii TMDB și Open-Meteo restricționează uzul comercial al datelor"
+      ],
+      "first_steps": [
+        "Testează instalarea pe un televizor propriu și notează modelul și problemele (inclusiv revenirea la „Original”)",
+        "Fă o listă scurtă de modele pe care vrei să le accepți, pe baza raportărilor de compatibilitate din issues",
+        "Scrie un acord simplu care explică ce se modifică și că revenirea e posibilă din meniu",
+        "Oferă serviciul într-un grup local sau către câțiva cunoscuți și cere feedback înainte de preț"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-03",
+  "notes_summary": "Am citit README, CLAUDE.md, codul sursă (HomeMode, Updates), release-urile și issue-urile; nu am rulat nimic și nu am găsit o poveste reală potrivită.",
+  "notes": "Repo nou, clonat la SHA eb943afe0b713b2b947c096ee1e7ff0ee0430a40 (ultimul commit 2026-12-01; release v2.0.0 din 2026-12-03). Repo creat 2026-10-19, 6.912 stele, 1.256 forks, 114 issues deschise (la 2026-12-03). Licență MIT, confirmată în fișierul LICENSE (Copyright 2026 Free My TV contributors). README spune „Built with Claude Code”; repo-ul conține CLAUDE.md/AGENTS.md pentru asistenți AI. Risc dispozitiv: README declară „No root. Nothing is uninstalled”, dar codul (HomeMode.java, DEBLOAT/PROTECTED) oprește cu `pm disable-user` ecranul original, setup-ul Google TV și alte aplicații ale producătorilor (TCL, Philco, Multilaser, Xiaomi, Skyworth, KTC, Sony), iar issue #574 arată un televizor CVTE blocat la logo (rezolvat de utilizator prin cablu direct și ADB, fără reset), iar în README un Huawei a revenit doar după reset din fabrică. README nu menționează garanția producătorului; nu am găsit declarație oficială pe acest subiect. Unele surse terțe (bitdoze) avertizează de boot-loop la oprirea launcherx pe Google TV în general; nu le-am folosit ca afirmație despre repo. Prețuri: Dispatch Launcher doar din articolul Android Authority din 2024-08-19 (nu am găsit pagina oficială); Projectivy Premium: preț null (pagina Google Play nu s-a afișat); Geek Squad: preț null (bestbuy.ca 403). Claude Pro/Max verificat pe claude.com/pricing la 2026-12-03. TMDB: uz necomercial gratuit, uz comercial doar cu licență (developer.themoviedb.org/docs/faq); Open-Meteo: gratuit doar necomercial. În config.example.properties show_crypto=true implicit (README: Binance doar când show_crypto=true). Categorii noi de semnalat editorului: „Personalizare televizor” și „Eliminare reclame” (nu există în categories.json). Platformele (windows/mac/linux) se referă la calculatorul de instalare; cu aplicația pe televizor. Primii pași: nu am găsit o experiență reală potrivită. Am căutat: HN (singurul fir, postat de un cont care pare autorul/promotor, fără comentarii), issues GitHub de compatibilitate (#279, #317, #593: rapoarte cu format de șablon, probabil asistate de AI), kevinsingh.com și bitdoze.com (ghiduri la persoana a doua), explainx.ai (ghid editorial, „we”), un articol Medium (403) și UGA agtechdata (eroare SSL). Memorie: pairs_well_with verificate active la 2026-12-03 (webos-homebrew-channel MIT, TizenBrewInstaller GPL-3.0 ultimul push 2026-07-28, immich AGPL-3.0, home-assistant core Apache-2.0, SmartTube MIT); SmartTube e o potrivire dedusă, nedocumentată în README."
+}

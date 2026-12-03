@@ -3274,5 +3274,92 @@
     "term": "CCPA",
     "aliases": [],
     "explanation": "Legea din California despre datele personale ale consumatorilor"
+  },
+  {
+    "term": "launcher",
+    "aliases": [
+      "launcherul",
+      "launchere",
+      "launcher-ul"
+    ],
+    "explanation": "aplicația care afișează ecranul principal al televizorului"
+  },
+  {
+    "term": "TMDB",
+    "aliases": [
+      "The Movie Database"
+    ],
+    "explanation": "bază de date online cu filme și seriale"
+  },
+  {
+    "term": "Google TV",
+    "aliases": [
+      "Android TV"
+    ],
+    "explanation": "sistem de operare Google pentru televizoare și streamere"
+  },
+  {
+    "term": "webOS",
+    "aliases": [
+      "LG webOS"
+    ],
+    "explanation": "sistemul de operare al televizoarelor LG"
+  },
+  {
+    "term": "Tizen",
+    "aliases": [
+      "Samsung Tizen"
+    ],
+    "explanation": "sistemul de operare al televizoarelor Samsung"
+  },
+  {
+    "term": "mod dezvoltator",
+    "aliases": [
+      "Developer Mode",
+      "modul dezvoltator"
+    ],
+    "explanation": "meniu ascuns care permite instalarea de aplicații externe"
+  },
+  {
+    "term": "USB debugging",
+    "aliases": [
+      "depanare USB"
+    ],
+    "explanation": "opțiune care lasă calculatorul să dea comenzi televizorului"
+  },
+  {
+    "term": "watchdog",
+    "aliases": [
+      "watchdog-ul"
+    ],
+    "explanation": "program de siguranță care repune ecranul original după blocaje"
+  },
+  {
+    "term": "Plex",
+    "aliases": [],
+    "explanation": "server personal pentru filmele și serialele tale"
+  },
+  {
+    "term": "Immich",
+    "aliases": [],
+    "explanation": "galerie foto personală, pe serverul tău"
+  },
+  {
+    "term": "Trakt",
+    "aliases": [],
+    "explanation": "serviciu online care ține evidența vizionărilor"
+  },
+  {
+    "term": "Open-Meteo",
+    "aliases": [],
+    "explanation": "serviciu gratuit de prognoză meteo"
+  },
+  {
+    "term": "HDMI",
+    "aliases": [
+      "intrare HDMI",
+      "intrări HDMI"
+    ],
+    "explanation": "intrarea prin cablu pentru consolă sau decodor"
   }
 ]

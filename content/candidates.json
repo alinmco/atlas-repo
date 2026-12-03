@@ -740,5 +740,33 @@
     "suggested_by": "data-brokers-removal",
     "why": "Acoperă brokerii care cer doar formular web, completat cu un browser automat; formularele pe care f*ck_data_brokers ți le dă pentru completare manuală pot fi lăsate în seama lui.",
     "added_at": "2026-11-30"
+  },
+  {
+    "repo_url": "https://github.com/webosbrew/webos-homebrew-channel",
+    "name": "webOS Homebrew Channel",
+    "suggested_by": "free-my-tv",
+    "why": "Pe LG, adaugi adresa repo-ului Free My TV în Homebrew Channel și instalezi direct de pe televizor, fără calculator (README o descrie).",
+    "added_at": "2026-12-03"
+  },
+  {
+    "repo_url": "https://github.com/reisxd/TizenBrewInstaller",
+    "name": "TizenBrew Installer",
+    "suggested_by": "free-my-tv",
+    "why": "Pe Samsung, README îl folosește ca instalator: introduci „simbasjungles/free-my-tv” și aplicația ajunge pe televizor.",
+    "added_at": "2026-12-03"
+  },
+  {
+    "repo_url": "https://github.com/immich-app/immich",
+    "name": "Immich",
+    "suggested_by": "free-my-tv",
+    "why": "Pozele din serverul tău Immich (adresă și cheie în setări) pot apărea ca economizor de ecran; ieșirea Immich devine intrare pentru Free My TV.",
+    "added_at": "2026-12-03"
+  },
+  {
+    "repo_url": "https://github.com/yuliskov/SmartTube",
+    "name": "SmartTube",
+    "suggested_by": "free-my-tv",
+    "why": "Dedus, nedocumentat în README: o aplicație YouTube alternativă instalată pe televizor poate apărea pe raftul de aplicații al Free My TV, ca orice altă aplicație.",
+    "added_at": "2026-12-03"
   }
 ]

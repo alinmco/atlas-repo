@@ -1202,5 +1202,34 @@
       "https://github.com/Lissy93/personal-security-checklist"
     ],
     "used_in_recipes": []
+  },
+  {
+    "slug": "free-my-tv",
+    "name": "Free My TV",
+    "one_liner": "Ecran de start fără reclame pentru televizoare Google TV, LG și Samsung.",
+    "categories": [
+      "Personalizare televizor",
+      "Eliminare reclame"
+    ],
+    "inputs": [
+      "Fișier APK (FreeMyTV.apk) instalat prin adb; pe LG un pachet .ipk, pe Samsung un pachet .wgt, generate de scripturile din repo",
+      "Fișier config.properties cu câmpuri precum tmdb_key, tmdb_region, latitude, longitude, city, theme, language, show_crypto",
+      "Adresa IP a televizorului (și parola/cheia afișată de modul dezvoltator pe LG)",
+      "Date de la TMDB, Open-Meteo și, opțional, Binance, Watchmode, RPDB, Trakt, Plex, Immich, Home Assistant"
+    ],
+    "outputs": [
+      "Ecran de start și economizor de ecran pe televizor",
+      "Fișier de setări exportat de pe televizor (tools/settings.py pull) și repus cu push",
+      "Fișier log al aplicației, vizibil cu adb logcat -s FreeMyTV"
+    ],
+    "updated_at": "2026-12-03",
+    "pairs_well_with": [
+      "https://github.com/webosbrew/webos-homebrew-channel",
+      "https://github.com/reisxd/TizenBrewInstaller",
+      "https://github.com/immich-app/immich",
+      "https://github.com/home-assistant/core",
+      "https://github.com/yuliskov/SmartTube"
+    ],
+    "used_in_recipes": []
   }
 ]
